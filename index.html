@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="fa" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>آموزش DMV به زبان دری</title>
+
+<style>
+
+body{font-family:Arial,sans-serif;background:#f2f5fa;margin:0;color:#222;line-height:1.9}
+
+header{background:#123b70;color:white;text-align:center;padding:25px 12px}
+
+nav{background:#09294e;padding:12px;text-align:center}
+
+nav a{color:white;margin:8px;text-decoration:none}
+
+main{max-width:850px;margin:20px auto;padding:15px}
+
+section{background:white;padding:20px;margin:15px 0;border-radius:12px;box-shadow:0 2px 8px #ddd}
+
+button{background:#1764ad;color:white;border:0;padding:12px 20px;border-radius:8px;margin:6px;font-size:16px}
+
+.answer{display:block;width:100%;text-align:right;margin:8px 0}
+
+#result{font-weight:bold}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>آموزش امتحان DMV کالیفرنیا</h1>
+
+<p>آمادگی امتحان رانندگی به زبان دری</p>
+
+</header>
+
+<nav>
+
+<a href="#signs">علایم ترافیکی</a>
+
+<a href="#rules">قوانین</a>
+
+<a href="#test">امتحان تمرینی</a>
+
+</nav>
+
+<main>
+
+<section>
+
+<h2>به سایت DMV دری خوش آمدید</h2>
+
+<p>در این سایت با قوانین رانندگی کالیفرنیا، علایم ترافیکی و سوالات تمرینی آشنا می‌شوید.</p>
+
+</section>
+
+<section id="signs">
+
+<h2>🚦 علایم ترافیکی</h2>
+
+<h3>STOP – ایست کامل</h3>
+
+<p>وقتی علامت STOP را می‌بینید، موتر را کاملاً متوقف کنید و بعد از اطمینان حرکت کنید.</p>
+
+<h3>YIELD – حق تقدم</h3>
+
+<p>سرعت را کم کنید و به موترها و عابران دارای حق تقدم راه بدهید.</p>
+
+<h3>NO PARKING – پارک ممنوع</h3>
+
+<p>در محل دارای این علامت موتر خود را پارک نکنید.</p>
+
+<h3>RAILROAD CROSSING – عبور خط آهن</h3>
+
+<p>مراقب قطار باشید و در صورت نیاز توقف کنید.</p>
+
+</section>
+
+<section id="rules">
+
+<h2>📘 قوانین مهم رانندگی</h2>
+
+<ul>
+
+<li>کمربند ایمنی را همیشه ببندید.</li>
+
+<li>هنگام رانندگی از تلفن همراه استفاده نکنید.</li>
+
+<li>به عابران پیاده در محل عبور اجازه عبور بدهید.</li>
+
+<li>در چراغ سرخ توقف کنید.</li>
+
+<li>سرعت مجاز را رعایت کنید.</li>
+
+</ul>
+
+</section>
+
+<section id="test">
+
+<h2>📝 امتحان تمرینی DMV</h2>
+
+<p id="number"></p>
+
+<h3 id="question"></h3>
+
+<div id="answers"></div>
+
+<p id="result"></p>
+
+<button onclick="nextQuestion()">سوال بعدی</button>
+
+</section>
+
+</main>
+
+<script>
+
+const questions=[
+
+{q:"وقتی علامت STOP را می‌بینید چه باید کنید؟",a:["سرعت را زیاد کنید","کاملاً توقف کنید","بدون توقف عبور کنید"],c:1},
+
+{q:"چراغ سرخ به چه معناست؟",a:["توقف","سرعت زیاد","آماده حرکت"],c:0},
+
+{q:"هنگام رانندگی کمربند ایمنی چه وقت لازم است؟",a:["فقط شب","همیشه","فقط در شاهراه"],c:1},
+
+{q:"در گذرگاه عابر پیاده چه باید کرد؟",a:["به عابر راه بدهید","بوق بزنید","سرعت را زیاد کنید"],c:0},
+
+{q:"علامت YIELD چه معنا دارد؟",a:["پارک ممنوع","حق تقدم را رعایت کنید","ایست کامل همیشگی"],c:1},
+
+{q:"هنگام دیدن چراغ زرد ثابت چه باید کرد؟",a:["در صورت ایمن بودن توقف کنید","سرعت را زیاد کنید","همیشه عقب بروید"],c:0},
+
+{q:"استفاده از تلفن دستی هنگام رانندگی برای راننده معمولی چه حکمی دارد؟",a:["مجاز است","ممنوع است","فقط در شب مجاز است"],c:1},
+
+{q:"هنگام نزدیک شدن آمبولانس با چراغ و آژیر روشن چه باید کرد؟",a:["راه را باز کنید","دنبالش بروید","سرعت را زیاد کنید"],c:0},
+
+{q:"خط زرد وسط جاده معمولاً چه چیزی را جدا می‌کند؟",a:["جهت‌های مخالف ترافیک","پارکینگ","پیاده‌رو"],c:0},
+
+{q:"در باران شدید چه باید کرد؟",a:["فاصله را بیشتر کنید","خیلی نزدیک برانید","چراغ‌ها را خاموش کنید"],c:0}
+
+];
+
+let index=0,score=0,answered=false;
+
+function showQuestion(){
+
+answered=false;
+
+document.getElementById("number").innerText="سوال "+(index+1)+" از "+questions.length;
+
+document.getElementById("question").innerText=questions[index].q;
+
+document.getElementById("result").innerText="";
+
+document.getElementById("answers").innerHTML="";
+
+questions[index].a.forEach((a,i)=>{
+
+let b=document.createElement("button");
+
+b.className="answer";
+
+b.innerText=a;
+
+b.onclick=()=>check(i);
+
+document.getElementById("answers").appendChild(b);
+
+});
+
+}
+
+function check(i){
+
+if(answered)return;
+
+answered=true;
+
+if(i===questions[index].c){score++;document.getElementById("result").innerText="آفرین! جواب درست است. ✅";}
+
+else{document.getElementById("result").innerText="جواب درست: "+questions[index].a[questions[index].c];}
+
+}
+
+function nextQuestion(){
+
+if(!answered){document.getElementById("result").innerText="اول یک جواب انتخاب کن.";return;}
+
+index++;
+
+if(index>=questions.length){
+
+document.getElementById("question").innerText="امتحان تمام شد!";
+
+document.getElementById("answers").innerHTML="";
+
+document.getElementById("number").innerText="نمره شما: "+score+" از "+questions.length;
+
+document.getElementById("result").innerText="برای امتحان دوباره صفحه را تازه کنید.";
+
+return;
+
+}
+
+showQuestion();
+
+}
+
+showQuestion();
+
+</script>
+
+</body>
+
+</html>
